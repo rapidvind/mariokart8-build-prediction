@@ -1,5 +1,7 @@
 # Predicting the Best Mario Kart 8 Build for a Given Track
 
+[![Notebook](https://github.com/rapidvind/mariokart8-build-prediction/actions/workflows/notebook.yml/badge.svg)](https://github.com/rapidvind/mariokart8-build-prediction/actions/workflows/notebook.yml)
+
 A solo MSc data science mini-project: given a Mario Kart 8 track's measurable
 properties, can we predict the attributes of its community-agreed best build
 (driver + kart + tires + glider, 700,000+ possible combinations)?
@@ -268,6 +270,8 @@ The notebook runs top to bottom using only relative paths and the committed
 To regenerate the cleaned CSV from scratch (optional), place your own copy
 of Luigi_Fan2's stat chart at `reference/mk8_stat_chart_luigi_fan2.xlsx` and
 run `python src/clean.py`.
+
+CI re-runs the whole notebook top to bottom on every push (`pytest --nbmake notebooks/`), so it is always known to run from a clean checkout. A fresh run reproduces the committed notebook's printed results exactly.
 
 ## Repository structure
 

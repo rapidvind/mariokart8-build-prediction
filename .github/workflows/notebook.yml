@@ -1,0 +1,25 @@
+name: Notebook
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  run-notebook:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt nbmake
+
+      # Executes the whole notebook top to bottom from the committed
+      # data/mk8_tracks_clean.csv; fails if any cell raises.
+      - name: Run notebook
+        run: pytest --nbmake notebooks/ -v
